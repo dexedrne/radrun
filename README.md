@@ -126,7 +126,7 @@ The game fills the changing viewport in portrait and landscape; safe-area insets
 SPIDERTAG is under the [Viral Public License](LICENSE), the same license as Milady, Remilio and
 react-three-game. Fork it, remix it, ship your own version, sell it; no credit needed. Anything made
 from it keeps the license. The four Radbros are also free to use on their own, as rigged and animated
-models: [dexedrne/radbros-3d](https://github.com/dexedrne/radbros-3d).
+models: [Radbros 3D model viewer and downloads](https://dexedrne.github.io/radbros-3d/).
 
 The license covers what is in this repo. It does not cover the Pockit Milady model: she is prnth's,
 she loads at runtime from his repo, and she is not part of this one. Ask him before using her in your
