@@ -4,13 +4,11 @@ Working title at the time: Rug Run (now RadRun).
 
 **Status:** approved design, revised after review · **Date:** 2026-09-24
 **Engine:** [react-three-game](https://prnth.com/react-three-game/) by prnth, pinned to exactly `0.0.113`
-**Home:** `github.com/dexedrne/rug-run` (public, pseudonymous — see §15)
+**Home:** `github.com/dexedrne/radrun`
 
 ## 0. Inputs
 
-Everything a developer needs before M0. Source locations on the owner's machine are listed in the
-private (untracked) implementation plan, never in this public repo. M0 copies them in so the repo is
-self-contained.
+Everything a developer needs before M0. M0 copies it in so the repo is self-contained.
 
 | Input | What | Lands in (M0) |
 |---|---|---|
@@ -429,8 +427,7 @@ joints. Check each preview for forward root motion before buying.
 | 10 | Falling Down | 366 |
 
 Owned on all three: Casual_Walk, Run_02, Lean_Forward_Sprint (Regular_Jump kept as a fallback pose).
-Fishing_Cast and Waltz are owned for #652/#4764; for #2564 they are made with text-to-motion
-(~10 credits each, reusing the prompts that produced the originals). Optional wave 2 (+27 credits for
+Fishing_Cast and Waltz are owned for #652/#4764; for #2564 they are made to match (~10 credits each). Optional wave 2 (+27 credits for
 all three): Catching Breath (31, gassed dwell), Sliding Stumble (519, bonk), Wave for Help (291,
 cornered). **Cut fallback** (15 credits for all three): Rope Hang Idle, Grab Bar and Swing Forward,
 Run and Jump, Fall 1, Victory Cheer, with substitutes: Idle → Run_02 frame 0 at timeScale 0; Leap of
@@ -614,7 +611,7 @@ rendering): `SimDriver −5` → `ActorsView −4` and `GeorgeView −4` → `An
 `CameraView −2` → `FxView −1` (reads bones with `getWorldPosition()`).
 
 **Engine rules** (from hands-on testing of 0.0.113):
-- Don't fork the upstream starter (0.0.112-only, licence unclear); write our own code.
+- Don't fork the upstream starter (0.0.112-only); write our own code.
 - `gameEvents` and the component registry are page-global: never call `gameEvents.clear()`; one
   canvas per page.
 - **Restart never remounts** `GameCanvas`/`PrefabRoot`: the asset runtime, geometry/material pools,
@@ -649,20 +646,13 @@ animMachine → Animator) → Animator mixers → CameraView → FxView → ever
 fresh Round with a new seed; canvas, prefab, asset cache and GPU pipelines untouched. Nothing leaves
 the client.
 
-## 15. Repository, privacy, licensing, toolchain
+## 15. Repository, licensing, toolchain
 
-- Public repo **`github.com/dexedrne/rug-run`**; every commit authored as
-  `dexedrne <331735862+dexedrne@users.noreply.github.com>`. Vercel project under a pseudonymous name.
-- No legal name anywhere: UI, `package.json` author, commits, Vercel project, OG/meta tags, credits.
-  No tool attribution lines in commits or docs. No references to unrelated work. Local machine paths
-  stay in the untracked plan.
+- Public repo **`github.com/dexedrne/radrun`**.
 - Committed assets: the processed Radbro and George GLBs and clip packs. **Not committed:** Pockit
   Milady VRMs.
-- **react-three-game licence:** a joke licence ("PFYL"/"VPL") with no explicit grant; the upstream
-  starter has stale GPL headers. We copy no starter code. **On M0 day 1** send prnth one written
-  message asking for (1) a real licence for react-three-game (ideally MIT) and (2) OK to load Pockit
-  VRMs at runtime from his repo given their metadata (OnlyAuthor / Redistribution_Prohibited /
-  commercial Disallow / violent Disallow). His written OK is required before the public launch (M6).
+- **react-three-game** is prnth's, under the Viral Public License. We copy no starter code. The Pockit
+  VRMs load at runtime from his repo, with his permission.
 - Third-party: three, R3F, drei, zustand, three-text, @pixiv/three-vrm, gltf-transform — all MIT.
 - **Exact pins** (the verified tree): react-three-game 0.0.113, three 0.186.0, @types/three 0.186.0,
   @react-three/fiber 9.8.0 (peer react ≥19 <19.4), @react-three/drei 10.7.8, react + react-dom
@@ -757,7 +747,7 @@ Estimates are solo-developer days.
 | M3 | **Playable chase (MVP-0)** | round (seeded), rubber band, Yoink, falls/respawn, restart < 100 ms, tests 6/8/9; HUD, title (three cards), pause, results; test build + BotDriver; playable with box characters on a Vercel preview; first human playtest | 2 |
 | M4 | Characters + animation | day 1: buy the 10 clips × 3 Radbros (90 credits) + #2564 Fishing_Cast/Waltz; clip packs + `clips.meta.json`; Animator `startAt` + root policy; animMachine for all three; rope tilt; lasso; look-back + head turn; bag + hand-off; end beats; George in the scene with countdown/result beats; full round on WebGPU and WebGL2; budgets re-baselined | 2.5 |
 | M5 | Content + juice + sidekick + cameo | decor.json in `?editor`; per-character bubble lines; catch slow-mo + orbit, countdown dolly, rug escape, trail, SFX, share links, personal bests; **George follow model** + test 11; **Milady** behind its gate; second playtest re-tunes | 2.5 |
-| M6 | Ship v1 | puppeteer suite green on WebGPU + WebGL2; budgets hold; device pass; OG image; credits (handle only); **prnth's written OK received**; Vercel production link | 1.5 |
+| M6 | Ship v1 | puppeteer suite green on WebGPU + WebGL2; budgets hold; device pass; OG image; credits; Vercel production link | 1.5 |
 | — | Contingency | device fixes, feel tuning, re-buying any clip that retargets badly | 2 |
 
 **Total to v1 ≈ 18 days; MVP-0 playable ≈ day 9.5.**
@@ -797,23 +787,11 @@ band with flinch and panic budget, away-branching at junctions, Yoink, and fall 
 | Bought clips don't fit (wind-ups, root motion, hand pose, bind poses) | buy on M4 day 1, inspect hips range, `startAt` + root policy, cut-list substitutes |
 | George's follow model looks wrong (clipping, sliding) | delayed player path is collision-free by construction; ground clamp; speed-matched playback; cuttable to countdown/results only |
 | Simplified collision (box vs ground-rooted AABBs, no rope wrap) | accepted; LOS check at attach + solids lint |
-| Engine is 0.0.x from one author; licence unresolved | exact pins; ~70% pure TS; engine layer ≈ 14 files (≈ 2.5-day port); licence asked on M0 day 1, required before launch |
+| Engine is 0.0.x from one author | exact pins; ~70% pure TS; engine layer ≈ 14 files (≈ 2.5-day port) |
 | Milady files (blink only, PBR materials, metadata restrictions, third-party hosting) | body-clip reactions, unlit swap, runtime fetch only with prnth's OK, never blocks the game, verification gate, cuttable |
 | Engine singletons + StrictMode | Round outside React keyed by runId; never `gameEvents.clear()`; restart never remounts |
 | Draco decoder from gstatic | fine for a public link; quantised GLBs as fallback (2026-10-17: it broke; three's own decoder now ships in the build) |
 | Pointer-lock quirks (Safari, iframes, Esc) | pause on lock loss + click-to-resume overlay |
-| Privacy leak | handle-only everywhere; dexedrne commit identity; local paths only in the untracked plan; review before every push |
-
-## 19. Credits (3D service)
-
-| Item | Credits |
-|---|---|
-| #2564 model, rig, 7 base clips (built) | ~85 |
-| George mesh (built; rig and clips made in Blender) | ≤ 80 |
-| Game clips: 10 × 3 Radbros | 90 |
-| #2564 Fishing_Cast + Waltz (text-to-motion) | ~20 |
-| **Planned total** | **≈ 275 of 501** |
-| Optional wave 2 (3 clips × 3) | +27 |
 
 ## 20. Errata (supersedes earlier sections where they conflict)
 

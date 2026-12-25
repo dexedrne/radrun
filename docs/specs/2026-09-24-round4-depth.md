@@ -77,13 +77,12 @@ link: Downtown, no mutators. If a replay no longer verifies and the link is olde
 build, the title says "made on an older build" next to "unverified". Links for another district open
 that district (the page boots the link's `m`).
 
-## 5. Art (generated images, ≤ 25 generations, medium quality)
+## 5. Art
 
 | Asset | Count | Size → shipped | Use |
 |---|---|---|---|
-| District sky panoramas (horizon strip, no characters) | 4 (+ 2 retries) | 1536×1024 → 2048×~680 webp ≤ 350 KB | sky cylinder behind the skyline, per district |
+| District sky panoramas (horizon strip, no characters) | 4 | 1536×1024 → 2048×~680 webp ≤ 350 KB | sky cylinder behind the skyline, per district |
 | Billboard art (Radbro / crypto humour, no brands or real people, little or no text) | 8 | 1024×1024 or 1536×1024 → ≤ 80 KB webp | decor billboards via the materials table (editable in `?editor`) |
-| Title / loading key art background | 1-2 | 1536×1024 → ≤ 200 KB webp | title + loading screen; the Radbros are composited from the existing renders (never drawn by the model) |
+| Title / loading key art background | 1-2 | 1536×1024 → ≤ 200 KB webp | title + loading screen; the Radbros are composited from the existing renders |
 | Campaign district cards | 4 | 1024×1024 → ≤ 60 KB | campaign level grid headers |
 
-Prompts and the file map go in the untracked `.local/NOTES.md`.

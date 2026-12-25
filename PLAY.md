@@ -954,7 +954,7 @@ unlock thresholds: `src/game/campaign.ts`. A level in another district reloads t
   (`SkyGradient` in `src/app/cityLook.tsx`, `SKY_Y0` / `SKY_Y1` set how high it reaches). The colour
   gradient shows until it loads; the night mutator still swaps in its own dark sky. A replacement
   panorama must tile horizontally (left and right edges continue into each other). Vertigo's (round 7) is a
-  high morning above a cloud sea with needle spires far off (one generation, same seamless recipe).
+  high morning above a cloud sea with needle spires far off (same seamless recipe).
 - **Billboards**: eight painted ads (`public/textures/billboards/*.webp`) are materials `ad_<name>` in
   every district's `decor.json`, so in `?editor=decor` a billboard face's material can be switched to any
   of them. `npm run billboards` re-applies them to boards that still use a text Sign (keeps hand edits);
