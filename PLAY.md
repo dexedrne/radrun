@@ -149,8 +149,8 @@ The HUD, the touch buttons and the menus stay clear of the notch / Dynamic Islan
 indicator (safe-area insets); a landscape phone gets the title's list in two columns, so it fits on one screen with the
 toolbars showing.
 
-**Quality (pause -> Settings).** High is the default everywhere (on touch devices High already caps the
-pixel ratio: 1.25x on phones, 1.5x on tablets). Low = pixel ratio 1, anti-aliasing off (after a reload),
+**Quality (pause -> Settings).** High is the default on computers, tablets and recent iPhones (pixel
+ratio 1.5x at most); other phones stay on Low. Low = pixel ratio 1, anti-aliasing off (after a reload),
 no blob shadows, no runner trail, and no rooftop AC units or antennas (the water towers stay). It switches
 immediately and is remembered in the browser (localStorage). Try Low if a phone runs hot or choppy.
 
@@ -362,7 +362,7 @@ on L12): L1 under 18 s (84 %), L2 under 60 (74 %), L3 under 60 (64 %), L5 under 
 of its no-Yoink rounds), L6 under 55 (71 %), L7 under 60 (81 %), L9 under 50 (71 %), L10 under 70 (59 %), L12 under 35
 (29 %). "Finish with the web" counts a yank as well as a YOINK. L10 Altitude trades its chain star for 3 tech moves
 (perfect releases, zip pops, rebounds, 3rd chained kicks, full leaps; the balance bot almost never gets it: it is a
-skill star). Numbers: `.local/r12fix/camp1.txt` and `camp-L*.txt` in the build worktree.
+skill star).
 
 **Versions.** Links v=6 (bests / ghosts from before are the older build's), ghost format 4 (+ the pitch column and
 C held; formats 1-3 replay with the charge and dive off), pack v3 (v1 / v2 packs are rejected).
@@ -464,18 +464,18 @@ Then `npm run dev` and open `http://localhost:4870/?tag` -> ONLINE (dev builds u
 Dev / test build knobs: `&lag=150` (CREATE asks the local relay for that round trip), `&secs=60` (the host's match
 length, also offline), `&bot` / `&bot=chill|normal|sharp` (your slot plays itself), `&autocreate`, `&autoready`.
 
-### Deploying the relay (your Cloudflare account, when you are ready)
+### Deploying the relay
 
-Nothing below has been done; no account, token or deployment exists. The relay needs no secrets, keeps no data and
+For your own copy of the game: the live one already has its relay. The relay needs no secrets, keeps no data and
 fits the free plan (multiplayer design §5: about 170 1v1 matches a day, then refused until the daily reset, never billed).
 
-1. Create a Cloudflare account under the pseudonymous identity (free plan, no card).
+1. Create a Cloudflare account (free plan, no card).
 2. On your machine: `cd relay && npx wrangler@4.141.0 login` (a browser sign-in; the token stays in your home directory,
    never in the repo).
 3. In `relay/wrangler.toml`, set `ALLOWED_ORIGINS` to the game's origin(s) (default `https://spidertag.vyvanse.beer` and,
    during the move, the old `https://radrun.vyvanse.beer`)
    and leave `DEV = "0"` in the top-level `[vars]`.
-4. `npx wrangler@4.141.0 deploy`. The first time it asks for a `workers.dev` subdomain: pick a neutral one (it is public).
+4. `npx wrangler@4.141.0 deploy`. The first time it asks for a `workers.dev` subdomain (it is public).
    It prints the relay URL, `https://radrun-relay.<subdomain>.workers.dev`.
 5. Check it: `curl https://radrun-relay.<subdomain>.workers.dev/health` prints `ok`.
 6. Tell the game where it is, at build time: add `VITE_RELAY_URL=https://radrun-relay.<subdomain>.workers.dev` to
@@ -1116,8 +1116,6 @@ The built-in defaults are `GEORGE` in `src/sidekick/george.ts`; the model switch
   (`src/app/draco.ts`, imported first in `src/main.tsx`; `tools/postbuild.ts` keeps its two files). Nothing is fetched
   from gstatic any more.
 
-- **Before a public launch:** the react-three-game licence and permission to load Pockit Milady VRMs at
-  runtime from prnth's repo are still pending.
 - Frame rate is only measured in headless software rendering (5-25 fps there); check the fps counter
   (bottom right) on a real GPU.
 - Balance is tuned against a bot, not people: play-test Normal and Degen and adjust `difficulty.*` in
@@ -1128,15 +1126,15 @@ The built-in defaults are `GEORGE` in `src/sidekick/george.ts`; the model switch
   404'd on some cold files, e.g. #270). `?milady=0` turns her off.
 - Ghost links replay only on the same game version: a later change to `tuning.json` (player or difficulty
   values), the city or the runner pack makes older ghosts drift and show as "unverified".
-- Nobody has listened to the recorded audio yet: the mix (loop levels, the dip under speech, the brighter
-  close-chase loop, the Towers loop seam) was set from measured levels, not by ear. Levels live in
+- The mix (loop levels, the dip under speech, the brighter close-chase loop, the Towers loop seam) was set
+  from measured levels, not by ear. Levels live in
   `src/audio/tracks.ts`, `voice.ts` and the gains in `sfx.ts`.
 - George's paws slide a little above ~4.8 m/s (his run plays up to 4x to keep up); he hides when the
   camera is pulled in close to him.
 - The production build is ~24 MB (models ~7.1 MB incl. four Radbros and their round 9 parkour clips, 7.9 MB
   of audio, five districts' level files, round 4 art; runner packs 180-380 KB each); the 9 MB budget is not
   enforced. The audio is only fetched once a round starts (about 3 MB per round).
-- **Rounds 9-10 need a human pass**: the swing, the parkour and every balance number were only tested
+- **Rounds 9-10 need more play-testing**: the swing, the parkour and every balance number were only tested
   against bots and headless screenshots (in `?tune`: `swingAlign`, `anchorUp`, `swingOut*`, the wall / ledge
   keys, the difficulty table, then a district's `chase` tweak). The balance medians swing by 5-10 s with small
   sim changes (the bot catches early or not at all), so re-run `npm run balance -- --all` after any tuning.
@@ -1150,7 +1148,7 @@ The built-in defaults are `GEORGE` in `src/sidekick/george.ts`; the model switch
 - Vertigo keeps its round 7 notes: a descending chase tuned on the bot, big height range, drop hops.
 - Round 4 districts, mechanics and campaign are tuned against bots only: the campaign's time / chain
   objectives (`src/game/campaign.ts`; the time stars were re-set in round 6 so the bot needs a good run
-  for them) and the district mechanics (`MECH`, `?tune`) need a human pass.
+  for them) and the district mechanics (`MECH`, `?tune`) need more play-testing.
 - The round-6 district retune changed Night Market / Docks / Towers rounds, so ghost links made there
   before it show as "unverified" (Downtown links are unchanged).
 - George's hats ride his head bone (they turn, nod and tilt with his head). `HAT_LIFT` / `HAT_FWD` in
