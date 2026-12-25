@@ -50,11 +50,11 @@ and gaps until it fits. Behind the key art the city stops rendering while the ti
 |---|---|
 | Mouse | look / aim (PLAY captures the mouse; click the canvas if the browser refused) |
 | WASD | run |
-| Space | jump; **Space again in the air = double jump** (once per airtime, not on the rope; landing, a rope grab, a wall run or a ledge grab recharges it); on a wall (or just off one) = **wall kick** (round 12: each kick without touching the ground or the rope goes 0.8 m/s higher, three times); hanging on a ledge = climb-jump; **at the end of a zip = zip pop** (round 12); **right as you slam a wall = rebound kick** (round 12) |
-| LMB hold | **swing**: the yellow ring sits on a rim, a corner, a facade, or (round 12) a **cable across the street** or a gantry / skybridge / tank / billboard - whatever your aim (and your speed) points at - and glides along it as you turn; **the higher you are, the higher and further ahead it goes** (a longer web: a long sweeping arc that bottoms out over the street). Hold to stay attached through the arc and around corners; you **speed up through the bottom**. Let go **near the top of the forward arc** (32-58 degrees past the bottom) for a **perfect release**: the web flashes white, a ding, +4.5 m/s and a pop up. A wall or ground impact can cut the web with a red snap; the snapping-web mutator can cut it too. LMB on a roof with a ring pulls you up and off the edge. No ring = nothing tall enough ahead: run, vault, zip, leap or drop off instead |
+| Space | jump; **Space again in the air = double jump** (once per airtime, not on the rope; landing, a rope grab, a wall run or a ledge grab recharges it); on a wall (or just off one) = **wall kick** (each kick without touching the ground or the rope goes 0.8 m/s higher, three times); hanging on a ledge = climb-jump; **at the end of a zip = zip pop**; **right as you slam a wall = rebound kick** |
+| LMB hold | **swing**: the yellow ring sits on a rim, a corner, a facade, or a **cable across the street** or a gantry / skybridge / tank / billboard - whatever your aim (and your speed) points at - and glides along it as you turn; **the higher you are, the higher and further ahead it goes** (a longer web: a long sweeping arc that bottoms out over the street). Hold to stay attached through the arc and around corners; you **speed up through the bottom**. Let go **near the top of the forward arc** (32-58 degrees past the bottom) for a **perfect release**: the web flashes white, a ding, +4.5 m/s and a pop up. A wall or ground impact can cut the web with a red snap; the snapping-web mutator can cut it too. LMB on a roof with a ring pulls you up and off the edge. No ring = nothing tall enough ahead: run, vault, zip, leap or drop off instead |
 | G hold in the air | **wingsuit glide** without a web: spread the arms and legs, keep forward speed with a slow sink. Look down to dive and gain speed; pull up to trade speed for height. Steer with WASD and mouse aim. Speed and height are capped by the energy you carry into the glide. Release G to drop; a web or zip keeps your speed, and landing becomes a roll |
-| C | round 12: **tap = slide** (while running fast; Space out of a slide = slide-jump), **hold = charge a leap** (a ring fills at your feet, yellow at full after 0.7 s; let go - or press Space - to launch: from a roof up to ~10 m up and 30 m across, from a wall run / run-up a big wall jump, from a ledge hang straight up, on the rope a **slingshot**), **in the air = dive** (a fresh press with 6+ m under you, held: head first, faster than a fall - up to 46 m/s - and the stick steers it; **web out of it and the swing keeps the dive's speed**: the dive-into-swing; land holding C to slide into a charge) |
-| E / Shift | round 12: **zip where you look** - a straight pull at 30 m/s along the camera (tilted up 8 degrees) to the first thing it hits within 45 m: a rim = up and the **ledge pop** onto that roof at 12 m/s; a facade = a wall run (fast, at an angle), else a run-up, else a push off; a **cable** = a fling past it along the zip, or with LMB held you swing on it; a roof top = you land. A **white diamond** shows the target every frame (grey = out of zips / cooling down). Nothing hit = the ringed anchor if it is within 15 degrees of the aim, else the **zip fan** (the same ray again 10 and 20 degrees off the aim, 8 ways round, up first: falling down a canyon while you look at him still finds a facade, a rim or a cable), else **no zip** (the grey X; nothing spent). **Two zips per airtime** (landing, a rope grab, a wall run or a ledge grab refills them), 0.35 s apart; a second E or LMB ends a zip early. When the **red dashed ring** is on him (within 12 m on Normal / 9 m on Degen, in the aim cone, in sight; no yank on Chill), E is the **web-yank**: a homing zip at him for 0.7 s (a miss: 2.5 s before the next) |
+| C | **tap = slide** (while running fast; Space out of a slide = slide-jump), **hold = charge a leap** (a ring fills at your feet, yellow at full after 0.7 s; let go - or press Space - to launch: from a roof up to ~10 m up and 30 m across, from a wall run / run-up a big wall jump, from a ledge hang straight up, on the rope a **slingshot**), **in the air = dive** (a fresh press with 6+ m under you, held: head first, faster than a fall - up to 46 m/s - and the stick steers it; **web out of it and the swing keeps the dive's speed**: the dive-into-swing; land holding C to slide into a charge) |
+| E / Shift | **zip where you look** - a straight pull at 30 m/s along the camera (tilted up 8 degrees) to the first thing it hits within 45 m: a rim = up and the **ledge pop** onto that roof at 12 m/s; a facade = a wall run (fast, at an angle), else a run-up, else a push off; a **cable** = a fling past it along the zip, or with LMB held you swing on it; a roof top = you land. A **white diamond** shows the target every frame (grey = out of zips / cooling down). Nothing hit = the ringed anchor if it is within 15 degrees of the aim, else the **zip fan** (the same ray again 10 and 20 degrees off the aim, 8 ways round, up first: falling down a canyon while you look at him still finds a facade, a rim or a cable), else **no zip** (the grey X; nothing spent). **Two zips per airtime** (landing, a rope grab, a wall run or a ledge grab refills them), 0.35 s apart; a second E or LMB ends a zip early. When the **red dashed ring** is on him (within 12 m on Normal / 9 m on Degen, in the aim cone, in sight; no yank on Chill), E is the **web-yank**: a homing zip at him for 0.7 s (a miss: 2.5 s before the next) |
 | (by themselves) | **wall run** (hit a facade at an angle while airborne), **run-up** (hit it head-on with the stick into it: ~5 m up the wall, then a ledge grab if the top is in reach), **ledge grab + climb** (a roof edge within reach in front of you), **vault** (a low rooftop box ahead while running), **landing roll** (a hard landing with the stick forward) |
 | LMB on the red ring (on him, in range, in sight) | YOINK |
 | Q / RMB | ease the camera toward him |
@@ -85,7 +85,7 @@ are going, and the Yoink range is 1 m longer. The first tap goes fullscreen (and
 browser allows it). There is no pointer lock, and leaving the tab pauses. On phones the canvas renders at up
 to 1.25x the CSS pixel size (1.5x on tablets and desktop). Touch values are `TOUCH` in `src/sim/tuning.ts`.
 
-### Controller (round 14)
+### Controller
 
 Any pad the browser reports with the standard mapping works: DualSense / DualShock (USB or Bluetooth), Xbox pads,
 most others. Plug it in (or pair it) and press a button; it works on radbro.fun too (the frame allows gamepads).
@@ -160,7 +160,7 @@ Low quality for smoother play — change in Settings". That choice is remembered
 itself, and once you pick Low or High in Settings it never touches the setting again. `?autoq=0` turns
 it off for that page load. The numbers are `AUTO_Q` in `src/app/autoQuality.ts`.
 
-## The web-slinger swing (round 15)
+## The web-slinger swing
 
 Design and numbers: `docs/specs/2026-09-27-web-slinger-swing.md`. The controls are the same (LMB / R2 / WEB swing,
 C / Circle / SLIDE dive, every round 12 move as before); the swing itself got the big console web-slinger's shape:
@@ -199,7 +199,7 @@ C / Circle / SLIDE dive, every round 12 move as before); the swing itself got th
 - Every number is a `tuning.json` key with a `?tune` slider ("web-slinger swing", "corner swing", "dive", and the
   camera's `speedArm`, `lagY` / `lagYMax`, `lookAhead` / `lookAheadMax`, `diveFov`); see "tuning.json".
 
-## Moving (rounds 9-11; round 12 below)
+## Moving
 
 **The swing.** There are no grab points: webs stick to the buildings themselves. Every step the game looks
 for the building face nearest an ideal point about 10 m (+ 0.5 s x your speed) ahead of you and 24 m up,
@@ -367,7 +367,7 @@ skill star).
 **Versions.** Links v=6 (bests / ghosts from before are the older build's), ghost format 4 (+ the pitch column and
 C held; formats 1-3 replay with the charge and dive off), pack v3 (v1 / v2 packs are rejected).
 
-## TAG (round 13)
+## TAG
 
 Web-slinger tag between Radbros: one of you holds the bag, everyone else runs. **TAG** on the title opens it
 (`?tag`, same district as the title; its own lazy chunk, so the single-player page load is unchanged). The game is named after
@@ -896,7 +896,7 @@ Each district has its own level files: Downtown in `public/levels/`, the others 
   `spawnBelow` (spawn on a roof about his height, at least 0.8 x the spawn distance from him and 16 m
   clear of his first edge's route).
 
-## Mechanics and mutators (round 4)
+## Mechanics and mutators
 
 All deterministic and **player-only** (the runner plays his baked track and never feels them). They are
 round options, part of ghost links and (where they touch the sim) the round hash.
@@ -918,7 +918,7 @@ mutators.
 Values live in `MECH` (`src/sim/tuning.ts`), overridable in `tuning.json` under `"mechanics"` and with the
 `?tune` sliders. Bots: `&mu=<bits>` (snap 1, wind 2, lowgrav 4, noyoink 8, onelife 16, sixty 32, night 64).
 
-## Campaign (round 4)
+## Campaign
 
 **CAMPAIGN** on the title: 15 levels, 3 per district, each with a difficulty, mutators and three
 objectives (a star each; the first is always "catch him"). The others mix: under N s, no falls, finish
@@ -946,7 +946,7 @@ unlock thresholds: `src/game/campaign.ts`. A level in another district reloads t
 (`?map=docks&lvl=7` opens the campaign screen on level 7). Bots: `&lvl=N` scores a bot round as level N
 (pass that level's `d` and `mu` too).
 
-## Art (round 4)
+## Art
 
 - **Skies**: one painted panorama per district, `public/sky/<district>.webp`, wrapped once round the
   horizon (the image is made tileable: its right edge cross-fades into its left, so no cloud shows twice
